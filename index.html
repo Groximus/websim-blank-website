@@ -37,7 +37,7 @@
     </span>
 </span>
                 </a>
-            </div></div></div></div></div></div>                                                            </div>
+            </div></div></div></div></div><ul class="slick-dots" style="" role="tablist"><li class="slick-active" role="presentation"><button type="button" role="tab" id="slick-slide-control120" aria-controls="slick-slide120" aria-label="1 of 2" tabindex="0" aria-selected="true">1</button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control121" aria-controls="slick-slide121" aria-label="2 of 2" tabindex="-1">2</button></li></ul></div>                                                            </div>
                                                 
 
 
@@ -748,7 +748,7 @@
                                     const promoElement = finalPriceElement.cloneNode(true);
                                     const promoSpan = promoElement.querySelector('.price');
                                     if (promoSpan) {
-                                        promoSpan.textContent = formattedPromoPrice;
+                                        promoSpan.textContent = formattedPromoPrice + ' c/u';
                                         promoElement.setAttribute('data-price-type', 'promoPrice');
                                         promoElement.classList.add('promo-price');
                                         
@@ -756,13 +756,6 @@
                                         promoSpan.style.color = '#e74c3c';
                                         promoSpan.style.fontWeight = 'bold';
                                         promoSpan.style.fontSize = '1.1em';
-                                        
-                                        // Add a label
-                                        const promoLabel = document.createElement('span');
-                                        promoLabel.textContent = 'Precio Promo: ';
-                                        promoLabel.style.color = '#e74c3c';
-                                        promoLabel.style.fontSize = '0.9em';
-                                        promoElement.insertBefore(promoLabel, promoSpan);
                                         
                                         // Insert the promotional price after the original price
                                         finalPriceElement.parentNode.insertBefore(promoElement, finalPriceElement.nextSibling);
