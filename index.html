@@ -117,7 +117,7 @@
     </span>
 </span>
                 </a>
-            </div></div></div></div></div></div>                                                            </div>
+            </div></div></div></div></div><ul class="slick-dots" style="" role="tablist"><li class="slick-active" role="presentation"><button type="button" role="tab" id="slick-slide-control120" aria-controls="slick-slide120" aria-label="1 of 2" tabindex="0" aria-selected="true">1</button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control121" aria-controls="slick-slide121" aria-label="2 of 2" tabindex="-1">2</button></li></ul></div>                                                            </div>
                                                 
 
 
@@ -687,6 +687,94 @@
                                                                                                                                                 
                     </ol>
     <script type="module" src="main.js"></script>
+    <script>
+        // Promotional price calculator
+        document.addEventListener('DOMContentLoaded', function() {
+            // Define promotional multipliers
+            const promoMultipliers = {
+                '2x1': 0.5,
+                '2da50': 0.75,
+                '2da60': 0.70,
+                '2da70': 0.65,
+                '2da80': 0.60,
+                '3x2': 0.6666,
+                '4x3': 0.75,
+                '5x4': 0.80
+            };
+
+            // Find all product items
+            const productItems = document.querySelectorAll('.item.product.product-item');
+
+            productItems.forEach(function(productItem) {
+                // Look for label-text elements within this product
+                const labelTexts = productItem.querySelectorAll('.label-text');
+                
+                labelTexts.forEach(function(labelText) {
+                    const labelContent = labelText.textContent.trim();
+                    
+                    // Check if label matches any promotional pattern
+                    if (promoMultipliers.hasOwnProperty(labelContent)) {
+                        // Find the finalPrice element in the same product
+                        const finalPriceElement = productItem.querySelector('[data-price-type="finalPrice"]');
+                        
+                        if (finalPriceElement) {
+                            // Extract the price value
+                            const priceSpan = finalPriceElement.querySelector('.price');
+                            if (priceSpan) {
+                                const priceText = priceSpan.textContent;
+                                // Extract numeric value (remove currency symbols and formatting)
+                                const priceMatch = priceText.match(/[\d.,]+/);
+                                if (priceMatch) {
+                                    let priceValue = parseFloat(priceMatch[0].replace(/[.,]/g, function(match, offset, string) {
+                                        // Handle thousands separators vs decimal separators
+                                        return offset === string.lastIndexOf(match) && string.length - offset <= 3 ? '.' : '';
+                                    }));
+                                    
+                                    // Calculate promotional price
+                                    const promoPrice = priceValue * promoMultipliers[labelContent];
+                                    
+                                    // Format the promotional price to match original formatting
+                                    let formattedPromoPrice;
+                                    if (priceText.includes('.')) {
+                                        formattedPromoPrice = priceText.replace(/[\d.,]+/, promoPrice.toLocaleString('es-AR', {
+                                            minimumFractionDigits: 2,
+                                            maximumFractionDigits: 2
+                                        }));
+                                    } else {
+                                        formattedPromoPrice = priceText.replace(/[\d.,]+/, Math.round(promoPrice).toLocaleString('es-AR'));
+                                    }
+                                    
+                                    // Create promotional price element
+                                    const promoElement = finalPriceElement.cloneNode(true);
+                                    const promoSpan = promoElement.querySelector('.price');
+                                    if (promoSpan) {
+                                        promoSpan.textContent = formattedPromoPrice;
+                                        promoElement.setAttribute('data-price-type', 'promoPrice');
+                                        promoElement.classList.add('promo-price');
+                                        
+                                        // Add styling to distinguish promotional price
+                                        promoSpan.style.color = '#e74c3c';
+                                        promoSpan.style.fontWeight = 'bold';
+                                        promoSpan.style.fontSize = '1.1em';
+                                        
+                                        // Add a label
+                                        const promoLabel = document.createElement('span');
+                                        promoLabel.textContent = 'Precio Promo: ';
+                                        promoLabel.style.color = '#e74c3c';
+                                        promoLabel.style.fontSize = '0.9em';
+                                        promoElement.insertBefore(promoLabel, promoSpan);
+                                        
+                                        // Insert the promotional price after the original price
+                                        finalPriceElement.parentNode.insertBefore(promoElement, finalPriceElement.nextSibling);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+        });
+    </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
