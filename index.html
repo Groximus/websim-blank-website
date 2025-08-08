@@ -702,8 +702,8 @@
                 '5x4': 0.80
             };
 
-            // Find all product items (both old and new structure)
-            const productItems = document.querySelectorAll('.item.product.product-item, .product-item-info');
+            // Find all product-item-info elements
+            const productItems = document.querySelectorAll('.product-item-info');
 
             productItems.forEach(function(productItem) {
                 // Look for label-text elements within this product
